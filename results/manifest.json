@@ -1,0 +1,267 @@
+{
+  "run_started": "2026-08-28T14:34:17",
+  "command": "backtest.py run --universe both --n-shuffles 20 --mfe-events 300 --end 2026-08-26",
+  "start": "2015-01-01",
+  "end": "2026-08-26",
+  "quick": false,
+  "git_sha": null,
+  "working_tree_dirty": null,
+  "warning": "not a git repository -- the pre-registration cannot be timestamped as the README requires",
+  "preregistration_present": true,
+  "prereg_check_skipped": false,
+  "n_trials": 80,
+  "universes": {
+    "A": {
+      "panel": {
+        "n_tickers": 756,
+        "n_days": 3054,
+        "first_date": "2014-07-07",
+        "last_date": "2026-08-26",
+        "suspect_moves": 479,
+        "suspect_threshold": 0.5
+      },
+      "universe": {
+        "universe": "A",
+        "label": "Liquid (S&P 500 / top 500 by market cap)",
+        "cap_source": "dollar_volume_proxy (borrow size term only; membership is S&P 500)",
+        "membership_is_pit": true,
+        "base_membership": "sp500_point_in_time",
+        "filter_funnel_mean_names_per_day": {
+          "base_membership": 430.82416502946955,
+          "+ price": 422.02095612311723,
+          "+ dollar volume band": 420.9070072036673,
+          "+ min history": 420.5239030779306
+        },
+        "mean_daily_count": 420.5239030779306,
+        "min_daily_count": 0,
+        "filters": {
+          "min_price": 5.0,
+          "min_dollar_volume": 10000000.0,
+          "max_dollar_volume": null,
+          "min_history_days": 60
+        }
+      },
+      "prefilter": {},
+      "requested_tickers": 1206,
+      "tickers_with_data": 756,
+      "survivorship": "yfinance returns surviving tickers only; delisted and bankrupt companies are absent. The long leg buys large decliners, so this bias is directional and favourable. See findings.md.",
+      "verification_passed": true,
+      "capacity": [
+        {
+          "aum": 100000.0,
+          "sharpe_gross": 0.2888821466661358,
+          "sharpe_net": -0.6662352158603685,
+          "ann_return_net": -0.1529898948714945,
+          "mean_capacity_utilisation": 0.8856515491894729,
+          "cost_pct_of_gross": 5.054985786708215
+        },
+        {
+          "aum": 300000.0,
+          "sharpe_gross": 0.27560707996425743,
+          "sharpe_net": -0.6874244481895285,
+          "ann_return_net": -0.17047446103380348,
+          "mean_capacity_utilisation": 0.9563408953552874,
+          "cost_pct_of_gross": 5.483729548988198
+        },
+        {
+          "aum": 1000000.0,
+          "sharpe_gross": 0.2949890576108808,
+          "sharpe_net": -0.6907175195334249,
+          "ann_return_net": -0.17933200981127917,
+          "mean_capacity_utilisation": 0.9881659899762624,
+          "cost_pct_of_gross": 5.685830917464398
+        },
+        {
+          "aum": 3000000.0,
+          "sharpe_gross": 0.2985752691673795,
+          "sharpe_net": -0.7378939178715213,
+          "ann_return_net": -0.19163537335190495,
+          "mean_capacity_utilisation": 0.9962360329203013,
+          "cost_pct_of_gross": 6.1687227079203515
+        },
+        {
+          "aum": 10000000.0,
+          "sharpe_gross": 0.304096345571523,
+          "sharpe_net": -0.829482384426593,
+          "ann_return_net": -0.2109463427228938,
+          "mean_capacity_utilisation": 0.9975695103028848,
+          "cost_pct_of_gross": 6.89022747986297
+        },
+        {
+          "aum": 30000000.0,
+          "sharpe_gross": 0.3073555834771489,
+          "sharpe_net": -0.9347761119632221,
+          "ann_return_net": -0.23044162661165069,
+          "mean_capacity_utilisation": 0.9738126226162448,
+          "cost_pct_of_gross": 6.928849881203713
+        },
+        {
+          "aum": 100000000.0,
+          "sharpe_gross": 0.28129486716616325,
+          "sharpe_net": -0.9260491163092236,
+          "ann_return_net": -0.20202651911055092,
+          "mean_capacity_utilisation": 0.728875278061298,
+          "cost_pct_of_gross": 5.957365514606762
+        }
+      ],
+      "mfe": {
+        "source": "daily_bars",
+        "n_events_sampled": 300,
+        "n_events_with_data": 218,
+        "horizon_days": 10,
+        "plateau_day_median_mfe": 5,
+        "caveat": "MFE is right-skewed; quantiles are reported and the mean is shown only for contrast. With daily bars the intra-day ordering of the high and the low is unknown."
+      },
+      "decile_spread": {
+        "long_short_mean_bps": 10.482417113167903,
+        "long_short_t": 1.8204736815813525,
+        "monotone": false
+      },
+      "illiquidity": {
+        "monotone_increasing": false,
+        "spearman_rho": 0.09999999999999999,
+        "by_bucket_bps": {
+          "0": 4.785388971820283,
+          "1": 21.137056686481525,
+          "2": 9.014013147273088,
+          "3": 5.279074955507945,
+          "4": 7.411084780257159
+        }
+      },
+      "bounce": {
+        "UA top10": 0.17434126533468886,
+        "UA top20": 0.1676936413734198,
+        "UA decile": 0.12065616743964908
+      }
+    },
+    "B": {
+      "panel": {
+        "n_tickers": 2913,
+        "n_days": 3054,
+        "first_date": "2014-07-07",
+        "last_date": "2026-08-26",
+        "suspect_moves": 6160,
+        "suspect_threshold": 0.5
+      },
+      "universe": {
+        "universe": "B",
+        "label": "Illiquid (market-cap rank 1000-3000)",
+        "cap_source": "shares_full",
+        "membership_is_pit": true,
+        "base_membership": "cap_rank_1000_3000",
+        "filter_funnel_mean_names_per_day": {
+          "base_membership": 855.6303208906353,
+          "+ price": 822.6159135559922,
+          "+ dollar volume band": 545.1732154551408,
+          "+ min history": 540.1761624099541
+        },
+        "mean_daily_count": 540.1761624099541,
+        "min_daily_count": 0,
+        "filters": {
+          "min_price": 1.0,
+          "min_dollar_volume": 100000.0,
+          "max_dollar_volume": 5000000.0,
+          "min_history_days": 60
+        }
+      },
+      "prefilter": {
+        "candidates": 5395,
+        "ever_eligible": 2913,
+        "cap_source": "shares_full"
+      },
+      "requested_tickers": 5427,
+      "tickers_with_data": 2913,
+      "survivorship": "yfinance returns surviving tickers only; delisted and bankrupt companies are absent. The long leg buys large decliners, so this bias is directional and favourable. See findings.md.",
+      "verification_passed": true,
+      "capacity": [
+        {
+          "aum": 100000.0,
+          "sharpe_gross": 0.5682409790002646,
+          "sharpe_net": -4.76914410739709,
+          "ann_return_net": -0.7930146522717196,
+          "mean_capacity_utilisation": 0.7123382055364895,
+          "cost_pct_of_gross": -19.20848181128442
+        },
+        {
+          "aum": 300000.0,
+          "sharpe_gross": 0.322452408161294,
+          "sharpe_net": -4.071079096107614,
+          "ann_return_net": -0.7450334937223102,
+          "mean_capacity_utilisation": 0.5483296813295586,
+          "cost_pct_of_gross": 41.033103953461136
+        },
+        {
+          "aum": 1000000.0,
+          "sharpe_gross": 0.3340446302901608,
+          "sharpe_net": -2.8596181413216857,
+          "ann_return_net": -0.6002553337690342,
+          "mean_capacity_utilisation": 0.32917619870610604,
+          "cost_pct_of_gross": 14.8001472097258
+        },
+        {
+          "aum": 3000000.0,
+          "sharpe_gross": 0.2467794943296072,
+          "sharpe_net": -2.904247414627473,
+          "ann_return_net": -0.4376586976497244,
+          "mean_capacity_utilisation": 0.17896354563767758,
+          "cost_pct_of_gross": 10.939404910026964
+        },
+        {
+          "aum": 10000000.0,
+          "sharpe_gross": -0.26749857759105844,
+          "sharpe_net": -4.122830788793621,
+          "ann_return_net": -0.07617259584757918,
+          "mean_capacity_utilisation": 0.021977777126713408,
+          "cost_pct_of_gross": -36.626032485559726
+        },
+        {
+          "aum": 30000000.0,
+          "sharpe_gross": -0.17343797465800415,
+          "sharpe_net": -4.329971360047363,
+          "ann_return_net": -0.019573631259517277,
+          "mean_capacity_utilisation": 0.005815040196434771,
+          "cost_pct_of_gross": -36.626032485559726
+        },
+        {
+          "aum": 100000000.0,
+          "sharpe_gross": -0.14575347998635063,
+          "sharpe_net": -4.352278483289621,
+          "ann_return_net": -0.005489765277943981,
+          "mean_capacity_utilisation": 0.0016429907881180957,
+          "cost_pct_of_gross": -36.626032485559726
+        }
+      ],
+      "mfe": {
+        "source": "daily_bars",
+        "n_events_sampled": 300,
+        "n_events_with_data": 212,
+        "horizon_days": 10,
+        "plateau_day_median_mfe": 4,
+        "caveat": "MFE is right-skewed; quantiles are reported and the mean is shown only for contrast. With daily bars the intra-day ordering of the high and the low is unknown."
+      },
+      "decile_spread": {
+        "long_short_mean_bps": 66.17822251116331,
+        "long_short_t": 5.394375362197527,
+        "monotone": false
+      },
+      "illiquidity": {
+        "monotone_increasing": false,
+        "spearman_rho": 0.09999999999999999,
+        "by_bucket_bps": {
+          "0": 29.05798268809637,
+          "1": 41.7420414264362,
+          "2": 26.124894028375437,
+          "3": 24.02617359860161,
+          "4": 73.15129141642277
+        }
+      },
+      "bounce": {
+        "UB top10": 0.20962460810441808,
+        "UB top20": -0.06310841783526672,
+        "UB decile": -0.019852245306588467
+      }
+    }
+  },
+  "run_finished": "2026-08-28T15:37:29",
+  "outdir_note": "run written to results_clean/ and promoted to results/ unchanged; it reproduced an earlier run of the same command bit-for-bit across all 80 configurations, every diagnostic CSV and both verification suites"
+}

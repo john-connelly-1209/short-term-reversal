@@ -1,0 +1,27 @@
+# Cached market data. Large, regenerable, and not part of the record.
+data/bars/
+data/shares/
+data/intraday/
+data/universe/sp500_wiki.html
+data/missing_tickers.txt
+
+# Generated outputs. results/ is regenerable from backtest.py + the manifest;
+# commit it deliberately for the presentation rather than continuously.
+results/**/*.png
+results/**/*.csv
+
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Scheduled-run logs. Operational noise, not part of the record.
+logs/
+
+# live_tickets/ is deliberately NOT ignored. A ticket is the record of what the
+# strategy asked for on a given day, against which the fills in live_log.csv are
+# read; regenerating it later is impossible once prices move.
+
+# Run logs
+*.log
+.env

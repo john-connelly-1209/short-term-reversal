@@ -1,0 +1,58 @@
+{
+  "timing": {
+    "state": "ready",
+    "message": "trade at the open of 2026-11-18"
+  },
+  "generated": "2026-11-17T17:02:57",
+  "universe": "A",
+  "config": "UA_k5_top20_equal_close_skip_costsON",
+  "equity_assumed": 100000.0,
+  "k": 5,
+  "decision_date": "2026-11-17",
+  "signal_closes_through": "2026-11-16",
+  "entry_session": "2026-11-18",
+  "intended_exit_date": "2026-11-25",
+  "n_eligible": 497,
+  "n_long": 19,
+  "n_short": 20,
+  "lookahead_values_checked": 200,
+  "sizing_deviation": "shares sized at the last close, not the (unknown) next-session open the order fills at; overnight gap moves the notional",
+  "decision_row_age_days": 0,
+  "targets": {
+    "n_intended": 40.0,
+    "target_gross": 200000.0,
+    "deployed_gross": 183317.1693572998,
+    "capacity_utilisation": 0.916585846786499,
+    "long_notional": 91658.97929382324,
+    "short_notional": 91658.19006347656,
+    "dollar_imbalance": 0.7892303466796875,
+    "n_long": 19.0,
+    "n_short": 20.0,
+    "n_liquidity_capped": 0.0,
+    "gross_before_liquidity_cap": 200000.0,
+    "leg_scale_long": 1.0,
+    "leg_scale_short": 1.0,
+    "n_dropped_sub_share": 1.0
+  },
+  "universe_screen": {
+    "universe": "A",
+    "label": "Liquid (S&P 500 / top 500 by market cap)",
+    "cap_source": "dollar_volume_proxy (borrow size term only; membership is S&P 500)",
+    "membership_is_pit": true,
+    "base_membership": "sp500_point_in_time",
+    "filter_funnel_mean_names_per_day": {
+      "base_membership": 377.0658682634731,
+      "+ price": 372.7045908183633,
+      "+ dollar volume band": 372.5289421157685,
+      "+ min history": 372.1357285429142
+    },
+    "mean_daily_count": 372.1357285429142,
+    "min_daily_count": 0,
+    "filters": {
+      "min_price": 5.0,
+      "min_dollar_volume": 10000000.0,
+      "max_dollar_volume": null,
+      "min_history_days": 60
+    }
+  }
+}

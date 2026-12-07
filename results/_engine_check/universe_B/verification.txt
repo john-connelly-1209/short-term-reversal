@@ -1,0 +1,92 @@
+VERIFICATION SUITE
+======================================================================
+
+[PASS] accounting_identity
+    final_equity_net: 10694.643088746541
+    implied_equity_net: 10694.643088746816
+    final_equity_gross: 1136634.6269433487
+    implied_equity_gross: 1136634.6269433475
+
+[PASS] dollar_neutrality
+    construction_mean_abs_imbalance_pct_of_gross: 0.0005345918836244878
+    construction_max_abs_imbalance_pct_of_gross: 0.0019366080137887872
+    mean_positions_lost_to_share_rounding_per_rebalance: 1.836734693877551
+    gross_weighted_intraperiod_drift_pct_of_gross: 0.021736112115564213
+    tolerance_at_construction: 0.01
+    interpretation: Legs match at construction. The drift figure is the unhedged movement within a holding period, which realised beta to SPY controls for separately. NOTE: an average of 1.8 target positions per rebalance were worth less than one share and were dropped -- the account is small relative to the number of names, which is a capacity fact rather than an accounting error.
+
+[PASS] shuffle
+    n_seeds: 12
+    shuffled_mean_sharpe_gross: 0.01526604556443723
+    shuffled_std_sharpe_gross: 0.674511515022324
+    shuffled_stderr_of_mean: 0.19471470238482053
+    t_stat_vs_zero: 0.07840212052537504
+    actual_sharpe_gross: 0.7250974234508041
+    threshold_sigma: 2.5
+    underpowered: False
+    interpretation: Mean shuffled gross Sharpe +0.02 is 0.1 standard errors from zero, so it is indistinguishable from zero: the P&L is attributable to the signal rather than to the accounting.
+
+ seed  sharpe_gross  sharpe_net  ann_return_gross  ann_return_net
+    0     -0.001111   -6.207432         -0.019967       -0.860127
+    1     -0.905018   -7.412674         -0.137735       -0.877488
+    2     -1.207616   -7.631724         -0.174956       -0.879194
+    3      0.554511   -6.543958          0.080605       -0.847650
+    4     -0.394947   -6.758098         -0.080185       -0.864372
+    5      0.050941   -6.491292         -0.007802       -0.859716
+    6      0.040499   -7.072180         -0.004922       -0.853455
+    7      0.640137   -6.282453          0.094206       -0.835273
+    8     -0.548909   -7.238376         -0.091576       -0.870364
+    9      1.077621   -5.628427          0.191308       -0.820760
+   10      0.490229   -6.422135          0.064544       -0.840488
+   11      0.386857   -6.416391          0.051916       -0.855809
+
+[PASS] sign_flip
+    base_sharpe_gross: 0.7250974234508041
+    flipped_sharpe_gross: -0.5780402617660778
+    base_sharpe_net: -5.506156954783686
+    flipped_sharpe_net: -5.5019382654359035
+    gross_return_correlation: -0.9817397963106471
+    flipped_over_base_mean_gross: -0.8608360061212273
+    both_directions_profitable_net: False
+    interpretation: Gross returns invert under a sign flip (correlation near -1) and the flipped book does not also make money after costs.
+
+[PASS] single_name_trace
+    ticker: API
+    period: 47
+    engine_gross_pnl: -63.60044479370117
+    recomputed_gross_pnl: -63.60044479370117
+    gross_pnl_matches: True
+    shares_from_notional_matches: True
+    entry_before_exit: True
+    signal_precedes_entry: True
+    net_pnl: -357.92621059328593
+
+                                         item             value
+                                       ticker               API
+                                       period                47
+                         signal decision date        2022-12-16
+   signal (raw, = -1 x trailing k-day return)         -0.157407
+        signal (cross-sectionally normalised)         -0.479855
+cross-sectional rank (1 = most reversal-long)        949 of 968
+                                         side             short
+                      entry date / price kind 2022-12-19 / open
+      entry price (raw, used for share count)            4.0000
+         entry price (adjusted, used for P&L)          4.000000
+                                       shares            -2,120
+                            notional at entry          8,480.00
+                                    exit date        2022-12-27
+                        exit price (adjusted)          4.030000
+                holding period (trading days)                 5
+ gross P&L  = shares x (exit_adj - entry_adj)            -63.60
+                          commission at entry             10.60
+                         half-spread at entry            102.58
+                              impact at entry             17.39
+                           commission at exit             10.60
+                          half-spread at exit             94.71
+                               impact at exit             14.93
+                         borrow (annual rate)            27.90%
+                               borrow accrued             43.52
+                                      net P&L           -357.93
+
+======================================================================
+ALL TESTS PASSED: True

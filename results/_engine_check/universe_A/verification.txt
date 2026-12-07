@@ -1,0 +1,85 @@
+VERIFICATION SUITE
+======================================================================
+
+[PASS] accounting_identity
+    final_equity_net: 610647.8047791482
+    implied_equity_net: 610647.8047791474
+    final_equity_gross: 900228.7437725485
+    implied_equity_gross: 900228.7437725497
+
+[PASS] dollar_neutrality
+    construction_mean_abs_imbalance_pct_of_gross: 0.0005628324864273104
+    construction_max_abs_imbalance_pct_of_gross: 0.0017781303044879242
+    mean_positions_lost_to_share_rounding_per_rebalance: 0.0
+    gross_weighted_intraperiod_drift_pct_of_gross: 0.012543455294275228
+    tolerance_at_construction: 0.01
+    interpretation: Legs match at construction. The drift figure is the unhedged movement within a holding period, which realised beta to SPY controls for separately.
+
+[PASS] shuffle
+    n_seeds: 5
+    shuffled_mean_sharpe_gross: -0.3234829202889386
+    shuffled_std_sharpe_gross: 0.5552496987127911
+    shuffled_stderr_of_mean: 0.24831521416161564
+    t_stat_vs_zero: -1.3027108362293103
+    actual_sharpe_gross: -0.49779278889374684
+    threshold_sigma: 2.5
+    underpowered: True
+    interpretation: Mean shuffled gross Sharpe -0.32 is 1.3 standard errors from zero, so it is indistinguishable from zero: the P&L is attributable to the signal rather than to the accounting. NOTE: fewer than 10 seeds; this test is under-powered.
+
+ seed  sharpe_gross  sharpe_net  ann_return_gross  ann_return_net
+    0     -0.621146   -2.546683         -0.055488       -0.207373
+    1     -0.361346   -2.346118         -0.033471       -0.187238
+    2     -1.051052   -2.884021         -0.092190       -0.234607
+    3      0.051975   -2.086120          0.001019       -0.158347
+    4      0.364155   -1.690594          0.026361       -0.135316
+
+[PASS] sign_flip
+    base_sharpe_gross: -0.49779278889374684
+    flipped_sharpe_gross: 0.514758328695559
+    base_sharpe_net: -1.7569065268382682
+    flipped_sharpe_net: -0.771835115701362
+    gross_return_correlation: -0.9996386306639234
+    flipped_over_base_mean_gross: -1.0330181067551303
+    both_directions_profitable_net: False
+    interpretation: Gross returns invert under a sign flip (correlation near -1) and the flipped book does not also make money after costs.
+
+[PASS] single_name_trace
+    ticker: ABBV
+    period: 48
+    engine_gross_pnl: 279.5333869540407
+    recomputed_gross_pnl: 279.5333869540407
+    gross_pnl_matches: True
+    shares_from_notional_matches: True
+    entry_before_exit: True
+    signal_precedes_entry: True
+    net_pnl: 178.00012730994794
+
+                                         item             value
+                                       ticker              ABBV
+                                       period                48
+                         signal decision date        2022-12-23
+   signal (raw, = -1 x trailing k-day return)         -0.001042
+        signal (cross-sectionally normalised)         -0.271186
+cross-sectional rank (1 = most reversal-long)          46 of 59
+                                         side             short
+                      entry date / price kind 2022-12-27 / open
+      entry price (raw, used for share count)          163.4900
+         entry price (adjusted, used for P&L)        143.095067
+                                       shares              -293
+                            notional at entry         47,902.57
+                                    exit date        2023-01-04
+                        exit price (adjusted)        142.141028
+                holding period (trading days)                 5
+ gross P&L  = shares x (exit_adj - entry_adj)            279.53
+                          commission at entry              1.47
+                         half-spread at entry             28.01
+                              impact at entry              1.89
+                           commission at exit              2.94
+                          half-spread at exit             55.74
+                               impact at exit              4.65
+                         borrow (annual rate)             0.54%
+                               borrow accrued              6.84
+                                      net P&L            178.00
+
+======================================================================
+ALL TESTS PASSED: True

@@ -1,0 +1,100 @@
+VERIFICATION SUITE
+======================================================================
+
+[PASS] accounting_identity
+    final_equity_net: 101179.43852238756
+    implied_equity_net: 101179.438522388
+    final_equity_gross: 1191816.6867967132
+    implied_equity_gross: 1191816.6867967106
+
+[PASS] dollar_neutrality
+    construction_mean_abs_imbalance_pct_of_gross: 0.0005014703666185034
+    construction_max_abs_imbalance_pct_of_gross: 0.00199785017290566
+    mean_positions_lost_to_share_rounding_per_rebalance: 0.0017123287671232876
+    gross_weighted_intraperiod_drift_pct_of_gross: 0.029305013072455102
+    tolerance_at_construction: 0.01
+    interpretation: Legs match at construction. The drift figure is the unhedged movement within a holding period, which realised beta to SPY controls for separately.
+
+[PASS] shuffle
+    n_seeds: 20
+    shuffled_mean_sharpe_gross: -0.06293108128912675
+    shuffled_std_sharpe_gross: 0.29970177120262304
+    shuffled_stderr_of_mean: 0.0670153533386154
+    t_stat_vs_zero: -0.9390546815615277
+    actual_sharpe_gross: 0.2949890576108808
+    threshold_sigma: 2.5
+    underpowered: False
+    interpretation: Mean shuffled gross Sharpe -0.06 is 0.9 standard errors from zero, so it is indistinguishable from zero: the P&L is attributable to the signal rather than to the accounting.
+
+ seed  sharpe_gross  sharpe_net  ann_return_gross  ann_return_net
+    0     -0.272879   -3.021914         -0.023932       -0.222609
+    1     -0.114422   -2.834953         -0.012201       -0.214160
+    2      0.553383   -2.205540          0.041598       -0.173796
+    3     -0.079743   -2.733037         -0.009504       -0.211396
+    4      0.030264   -2.596973         -0.000899       -0.205931
+    5      0.147064   -2.496884          0.008761       -0.197925
+    6     -0.071716   -2.682348         -0.009355       -0.211389
+    7      0.323717   -2.387811          0.023028       -0.187573
+    8     -0.557135   -3.408938         -0.043198       -0.237352
+    9     -0.074310   -2.654613         -0.009659       -0.211706
+   10      0.583769   -2.159871          0.044201       -0.171169
+   11     -0.373362   -3.078196         -0.032103       -0.230752
+   12      0.009410   -2.696614         -0.002449       -0.206711
+   13     -0.224808   -2.941214         -0.020684       -0.221955
+   14     -0.392302   -3.043051         -0.033779       -0.230885
+   15      0.052452   -2.678745          0.001019       -0.205022
+   16     -0.055177   -2.769674         -0.007503       -0.210238
+   17     -0.403783   -3.140461         -0.033719       -0.231252
+   18     -0.284054   -2.846131         -0.027559       -0.226632
+   19     -0.054990   -2.808646         -0.007278       -0.210904
+
+[PASS] sign_flip
+    base_sharpe_gross: 0.2949890576108808
+    flipped_sharpe_gross: -0.2905049117787801
+    base_sharpe_net: -0.6907175195334249
+    flipped_sharpe_net: -1.2239287356774142
+    gross_return_correlation: -0.9848188335617256
+    flipped_over_base_mean_gross: -0.9725491672752449
+    both_directions_profitable_net: False
+    interpretation: Gross returns invert under a sign flip (correlation near -1) and the flipped book does not also make money after costs.
+
+[PASS] single_name_trace
+    ticker: ADSK
+    period: 291
+    engine_gross_pnl: 1359.960205078125
+    recomputed_gross_pnl: 1359.960205078125
+    gross_pnl_matches: True
+    shares_from_notional_matches: True
+    entry_before_exit: True
+    signal_precedes_entry: True
+    net_pnl: 1320.474141223822
+
+                                         item             value
+                                       ticker              ADSK
+                                       period               291
+                         signal decision date        2020-10-21
+   signal (raw, = -1 x trailing k-day return)         -0.054283
+        signal (cross-sectionally normalised)         -0.471783
+cross-sectional rank (1 = most reversal-long)        431 of 443
+                                         side             short
+                      entry date / price kind 2020-10-22 / open
+      entry price (raw, used for share count)          254.5200
+         entry price (adjusted, used for P&L)        254.520004
+                                       shares               -84
+                            notional at entry         21,379.68
+                                    exit date        2020-10-29
+                        exit price (adjusted)        238.330002
+                holding period (trading days)                 5
+ gross P&L  = shares x (exit_adj - entry_adj)          1,359.96
+                          commission at entry              0.42
+                         half-spread at entry             17.01
+                              impact at entry              1.37
+                           commission at exit              0.42
+                          half-spread at exit             15.85
+                               impact at exit              1.59
+                         borrow (annual rate)             0.70%
+                               borrow accrued              2.81
+                                      net P&L          1,320.47
+
+======================================================================
+ALL TESTS PASSED: True
